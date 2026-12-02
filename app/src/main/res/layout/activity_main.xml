@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="16dp">
+
+    <!-- Живое винтажное превью без сглаживания -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <ImageView
+            android:id="@+id/pixelPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
+
+    <!-- Выбор соотношения сторон -->
+    <RadioGroup
+        android:id="@+id/aspectGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="12dp">
+
+        <RadioButton android:id="@+id/ratio1_1" android:text="1:1" android:textColor="#FFF" android:checked="true" android:layout_marginEnd="12dp"/>
+        <RadioButton android:id="@+id/ratio3_4" android:text="3:4" android:textColor="#FFF" android:layout_marginEnd="12dp"/>
+        <RadioButton android:id="@+id/ratio4_5" android:text="4:5" android:textColor="#FFF" android:layout_marginEnd="12dp"/>
+        <RadioButton android:id="@+id/ratio16_9" android:text="16:9" android:textColor="#FFF"/>
+    </RadioGroup>
+
+    <!-- Ползунок разрешения (120px - 720px) -->
+    <TextView
+        android:id="@+id/resLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Разрешение: 240 px"
+        android:textColor="#CCCCCC"
+        android:layout_marginTop="8dp"/>
+
+    <SeekBar
+        android:id="@+id/resSeekBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="600"
+        android:progress="120"/>
+
+    <!-- Ползунок JPEG-артефактов (10% - 100%) -->
+    <TextView
+        android:id="@+id/qualityLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="JPEG Качество (артефакты): 45%"
+        android:textColor="#CCCCCC"
+        android:layout_marginTop="8dp"/>
+
+    <SeekBar
+        android:id="@+id/qualitySeekBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="90"
+        android:progress="35"/>
+
+    <!-- Кнопка спуска затвора -->
+    <Button
+        android:id="@+id/captureBtn"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="СНЯТЬ КАДР"
+        android:textStyle="bold"
+        android:backgroundTint="#E0E0E0"
+        android:textColor="#000000"
+        android:layout_marginTop="16dp"/>
+</LinearLayout>
